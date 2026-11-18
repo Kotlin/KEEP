@@ -754,7 +754,7 @@ Allowing such delegated properties in value classes requires making this optimiz
 
 This annotation is a Kotlin-specific way to mark future-to-be value classes which are currently reference classes.
 It is used to warn and/or prevent using identity-sensitive operations on them.
-It is initially experimental and requires an opt-in to `ExperimentalValueClassApi` (tentative name), as described in [KEEP-0470](./KEEP-0470-will-become-value.md#experimental-status-and-opt-in).
+It is initially experimental and requires an opt-in to `ExperimentalValueClassesApi` (tentative name), as described in [KEEP-0470](./KEEP-0470-will-become-value.md#experimental-status-and-opt-in).
 
 ```kotlin
 package kotlin
@@ -762,7 +762,7 @@ package kotlin
 @Target(CLASS)
 @Retention(BINARY)
 @SinceKotlin("2.5")
-@ExperimentalValueClassApi
+@ExperimentalValueClassesApi
 annotation class WillBecomeValue
 ```
 
