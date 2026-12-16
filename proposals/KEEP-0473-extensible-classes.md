@@ -3,8 +3,8 @@
 * **Type**: Design proposal
 * **Authors**: Alejandro Serrano Mena
 * **Contributors**: Marat Akhin, Joffrey Bion, Nikolai Kasyanov, Wojciech Litewka, Michail Zarečenskij, Filipp Zhinkin
-* **Discussion**: 
-* **Related YouTrack issue**: 
+* **Discussion**: [KEEP-513](https://github.com/Kotlin/KEEP/discussions/513)
+* **Related YouTrack issue**: [KT-38750](https://youtrack.jetbrains.com/issue/KT-38750)
 * **Status**: Public discussion
 
 ## Abstract
