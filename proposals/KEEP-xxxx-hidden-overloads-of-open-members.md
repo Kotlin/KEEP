@@ -23,7 +23,8 @@ solves the issue, but only for effectively final declarations, and, in case of r
 This document proposes to extend the same mechanism to open members and `expect`/`actual` declarations.
 Hidden deprecated members no longer conflict with their overloads, including open and abstract ones.
 Within such a set of overloads, the compiler distinguishes declarations
-by their return type and suspendness, in particular, for override matching:
+by their return type and suspendness, in particular, for override matching.
+For example:
 
 ```kotlin
 open class Base {
@@ -36,6 +37,9 @@ class Derived : Base() {
     override fun foo(): Long = 3 // overrides only foo(): Long
 }
 ```
+
+To support return type changes on KLIB-based platforms,
+we also propose to include the return type in KLIB declaration signatures.
 
 # Table of Contents
 
@@ -99,7 +103,7 @@ and [resorted](https://github.com/Kotlin/kotlinx-datetime/blob/c2175995417a2a9d2
 to a redundant `OverloadMarker` parameter to make signatures of the overloads different.
 
 The same pattern is not applicable for open members, even on the JVM,
-conflicting overloads are still reported by the Kotlin frontend.
+because conflicting overloads are still reported by the Kotlin frontend.
 Disregarding the conflicting overloads error, it is impossible to override such members anyway,
 because a single override in an inheritor matches both members,
 so its return type must be compatible with both, which is impossible here:
@@ -205,14 +209,15 @@ binary compatible library API evolution in Kotlin expressed as overloads in the 
 In particular, expand already existing semantics of hidden overloads 
 for open members and `expect`/`actual` declarations.
 
-Secondary goal is to keep this mechanism independent of the platform export,
-Preferably, it should not affect the platform symbol of a declaration, i.e. it should not require mangling.
+Secondary goal is to keep this mechanism independent of the platform export.
+Preferably, it should not affect the platform symbol of a declaration on the JVM, i.e. it should not require mangling,
+and on other platforms it should only extend the existing mangling scheme.
 
 Note that the aim is to support only semantic changes in declarations.
 As mentioned in [Motivation](#motivation), suspendness and the return type change
 are the most important cases which Kotlin does not support at the moment.
 For example, supporting the following cases is a *non-goal*:
-* Keeping two overloads separate overloads with exactly the same signature.
+* Keeping two declarations with exactly the same signature.
 * Keeping two overloads that differ in parameter names.
 
 # Proposal
@@ -256,7 +261,8 @@ forming a hidden overload set in the following declaration signatures Kotlin com
 * `expect`/`actual` matching signature:
   similarly to overrides, `expect`/`actual` pairs should be matched by suspendness and **exact** return type.
 * binary signature:
-  if suspendness or return type of declarations differ, their platform signatures are guaranteed to not clash.
+  if suspendness or return type of declarations differ, their platform signatures are guaranteed to not clash,
+  except for JVM type erasure (see [Type Erasure](#type-erasure)).
 
 In the sections below, each point is examined in more detail.
 
@@ -533,7 +539,8 @@ This is impossible with the current proposal because the old declaration is unre
 interface Clock {
     @Deprecated("...", level = DeprecationLevel.HIDDEN)
     fun now(): kotlinx.datetime.Instant
-    fun now(): kotlin.time.Instant = now().toStdlibInstant() // `now()` is resolved to the same function
+    // `now()` resolves to the new declaration, so `toStdlibInstant()` is unresolved
+    fun now(): kotlin.time.Instant = now().toStdlibInstant() 
 }
 ```
 
