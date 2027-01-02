@@ -49,7 +49,7 @@ will be submitted later. Here, we focus primarily on the rationale behind the fe
     - [Nullable types as errors](#nullable-types-as-errors)
         - [Shortcomings of using `null` for Errors](#shortcomings-of-using-null-for-errors)
             - [Collections of nullable types](#collections-of-nullable-types)
-            - [Mixing nulls in chain-calls](#mixing-nulls-in-chain-calls)
+            - [Mixing nulls in chain-calls](#mixing-nulls-in-chaining-calls)
     - [Sealed hierarchies](#sealed-hierarchies)
     - [kotlin.Result](#kotlinresult)
     - [Result, Either from 3rd party libraries](#result-either-from-3rd-party-libraries)
