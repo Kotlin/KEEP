@@ -1019,7 +1019,7 @@ None of the alternatives looked nice or natural.
 ### Named context receivers
 
 We've looked at various ways to add names to the context receives as an alternative to the qualified `this` syntax
-for [Referencing specific context receiver](#referencing-specific-context-receiver). The leading syntactic option
+for [Referencing specific context receiver](#referencing-specific-receiver). The leading syntactic option
 considered was `context(name: Type)` similarly to named function parameters.
 
 However, we did not find enough compelling use cases yet to support such naming, as context receivers are explicitly
